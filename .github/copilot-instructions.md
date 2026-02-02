@@ -42,5 +42,47 @@ When I ask about performance, consider:
 When suggesting refactoring:
 1. Show before/after comparison
 2. Explain benefits
-3. Mention any trade-offs
-4. Provide migration strategy if needed
+# Project-specific AI Assistant Notes — TRP1 MCP Setup Challenge
+
+Purpose: help AI agents be immediately productive in this repo by documenting
+discovered workflows, important files, and safe edit patterns.
+
+Core principles
+- Be concise and actionable. Prefer small, testable edits.
+- Read `README.md` and `REPORT.md` before proposing design changes.
+- Ask one clarifying question when requirements are ambiguous.
+
+Key files & quick commands
+- Read: [README.md](README.md) and [REPORT.md](REPORT.md).
+- Verify environment (Windows): in PowerShell run:
+	```powershell
+	Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; .\\verify-setup.ps1
+	```
+	Or run the batch: `verify-setup.bat` from project root.
+- Quick check: run `check-files.bat` to validate repository deliverables.
+- MCP config: inspect `.vscode/mcp.json` and any `.cursor/` or `.cursor*` folders.
+
+Discoverable patterns in this repo
+- This is a small setup/config repo (no build system). Avoid introducing
+	heavy toolchains or adding global dependencies unless requested.
+- Platform: primary scripts are Windows-oriented (batch + PowerShell).
+
+Edit rules for AI agents
+- Use the repo search to locate relevant files before editing.
+- Use `apply_patch` for code edits and keep changes minimal and focused.
+- Update `REPORT.md` when you modify verification behavior or deliverables.
+- Preserve line endings and file encoding (Windows CRLF where present).
+
+PR and testing guidance
+- Open small, single-purpose PRs with descriptive titles.
+- Describe manual verification steps in the PR body (which script to run).
+
+If you encounter missing or conflicting info
+- Prefer asking the maintainer one focused question instead of guessing.
+
+Examples
+- "To validate a change that touches setup scripts: run `.\\
+	verify-setup.ps1` (or `verify-setup.bat`), confirm output, then update
+	`REPORT.md` explaining results."
+
+End of instructions.
